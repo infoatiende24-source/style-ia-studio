@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* Style IA Studio custom colors */
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-beige: var(--beige);
+  --color-beige-light: var(--beige-light);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --color-warm-gray: var(--warm-gray);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Premium light theme */
+  --background: oklch(0.995 0.002 80);
+  --foreground: oklch(0.12 0.01 50);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 50);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 50);
+  --primary: oklch(0.15 0.01 50);
+  --primary-foreground: oklch(0.995 0.002 80);
+  --secondary: oklch(0.96 0.008 80);
+  --secondary-foreground: oklch(0.15 0.01 50);
+  --muted: oklch(0.96 0.005 80);
+  --muted-foreground: oklch(0.50 0.01 50);
+  --accent: oklch(0.96 0.008 80);
+  --accent-foreground: oklch(0.15 0.01 50);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.005 80);
+  --input: oklch(0.92 0.005 80);
+  --ring: oklch(0.78 0.12 85);
+  --chart-1: oklch(0.78 0.12 85);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  /* Style IA Studio custom tokens */
+  --gold: oklch(0.78 0.12 85);
+  --gold-light: oklch(0.90 0.05 85);
+  --beige: oklch(0.92 0.02 80);
+  --beige-light: oklch(0.96 0.008 80);
+  --cream: oklch(0.99 0.005 85);
+  --charcoal: oklch(0.12 0.01 50);
+  --warm-gray: oklch(0.70 0.02 70);
+
+  --sidebar: oklch(0.99 0.002 80);
+  --sidebar-foreground: oklch(0.12 0.01 50);
+  --sidebar-primary: oklch(0.15 0.01 50);
+  --sidebar-primary-foreground: oklch(0.995 0.002 80);
+  --sidebar-accent: oklch(0.96 0.008 80);
+  --sidebar-accent-foreground: oklch(0.15 0.01 50);
+  --sidebar-border: oklch(0.92 0.005 80);
+  --sidebar-ring: oklch(0.78 0.12 85);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--beige-light);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--charcoal);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-playfair, Georgia), Georgia, serif;
+  }
+  .font-body {
+    font-family: var(--font-inter, system-ui), system-ui, sans-serif;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(135deg, oklch(0.78 0.12 85), oklch(0.85 0.08 75), oklch(0.78 0.12 85));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  /* Animated gradient that moves inside the text — brilliant shimmer effect */
+  .text-shine {
+    background: linear-gradient(
+      110deg,
+      oklch(0.20 0.02 50) 0%,
+      oklch(0.20 0.02 50) 30%,
+      oklch(0.80 0.14 85) 42%,
+      oklch(0.88 0.06 75) 50%,
+      oklch(0.80 0.14 85) 58%,
+      oklch(0.20 0.02 50) 70%,
+      oklch(0.20 0.02 50) 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: text-shine 4s ease-in-out infinite;
+  }
+  /* Brand name animated gradient — gold/amber shimmer moving inside letters */
+  .text-shine-brand {
+    background: linear-gradient(
+      105deg,
+      oklch(0.65 0.15 55) 0%,
+      oklch(0.78 0.14 85) 20%,
+      oklch(0.90 0.08 75) 35%,
+      oklch(0.95 0.04 60) 42%,
+      oklch(0.90 0.08 75) 50%,
+      oklch(0.78 0.14 85) 60%,
+      oklch(0.70 0.16 50) 75%,
+      oklch(0.78 0.14 85) 90%,
+      oklch(0.65 0.15 55) 100%
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: text-shine-brand 3.5s ease-in-out infinite;
+  }
+  /* Light variant for dark backgrounds */
+  .text-shine-light {
+    background: linear-gradient(
+      110deg,
+      oklch(1 0 0) 0%,
+      oklch(1 0 0) 30%,
+      oklch(0.85 0.10 85) 42%,
+      oklch(0.95 0.04 75) 50%,
+      oklch(0.85 0.10 85) 58%,
+      oklch(1 0 0) 70%,
+      oklch(1 0 0) 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: text-shine 4s ease-in-out infinite;
+  }
+  .bg-gradient-hero {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.2) 50%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+  }
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(200, 170, 120, 0.15) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-pulse-gold {
+    animation: pulse-gold 2s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes text-shine {
+  0% { background-position: 100% 50%; }
+  100% { background-position: -100% 50%; }
+}
+
+@keyframes text-shine-brand {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 170, 120, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(200, 170, 120, 0); }
+}
